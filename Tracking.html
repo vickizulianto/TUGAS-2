@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tracking DO Bahan Ajar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/tracking.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16"></script>
+  </head>
+  <body>
+    <nav id="link" class="navbar">
+      <img
+        class="home"
+        @click="home"
+        src="https://elearning.ut.ac.id/pluginfile.php/1/theme_mb2iq/logo/1761240646/logout.png"
+      />
+    </nav>
+    <div id="app" class="konten1">
+      <h1>Tracking Pengiriman</h1>
+
+      <!-- Tombol Utama -->
+      <div style="text-align: center; margin-bottom: 20px">
+        <button class="btn-cari" @click="toggleSearch">
+          {{ showSearch ? "Tutup Pencarian" : "🔍 Cari DO" }}
+        </button>
+        <button class="btn-cari" @click="toggleFormDO">
+          {{ showFormDO ? "Tutup Form DO" : "➕ Tambah DO" }}
+        </button>
+      </div>
+
+      <!-- Form Pencarian DO -->
+      <div v-show="showSearch">
+        <form @submit.prevent="cariDO">
+          <label>Nomor DO</label>
+          <input
+            type="text"
+            v-model="keyword"
+            placeholder="Masukkan Nomor DO"
+          />
+          <button class="btn-cari" type="submit">Cari</button>
+        </form>
+
+        <div class="hasil" v-if="Object.keys(filteredDO).length > 0">
+          <div v-for="(item, kodeDO) in filteredDO" :key="kodeDO">
+            <h3>{{ kodeDO }}</h3>
+            <p><b>NIM:</b> {{ item.nim }}</p>
+            <p><b>Nama:</b> {{ item.nama }}</p>
+            <p><b>Ekspedisi:</b> {{ item.ekspedisi }}</p>
+            <p><b>Paket:</b> {{ item.paket }}</p>
+            <p><b>Tanggal Kirim:</b> {{ item.tanggalKirim }}</p>
+            <p><b>Total Harga:</b> Rp {{ item.total.toLocaleString() }}</p>
+            <div class="timeline">
+              <div
+                class="timeline-item"
+                v-for="log in item.perjalanan"
+                :key="log.waktu"
+              >
+                <span>{{ log.waktu }}</span>
+                <p>{{ log.keterangan }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="showNotFound" class="modal" @click.self="closeModal">
+          <div class="modal-content">
+            <img
+              src="https://cdn-icons-png.flaticon.com/128/6711/6711656.png"
+              width="60"
+            /><br />
+            <b>Nomor tidak ditemukan!</b><br />
+            <button class="oke-modal" @click="closeModal">Coba Lagi</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Tambah DO -->
+      <div v-show="showFormDO" class="hasil">
+        <h3>Tambah Delivery Order Baru</h3>
+
+        <form @submit.prevent="tambahDO">
+          <label>Nomor DO:</label>
+          <input type="text" v-model="nomorDOBaru" readonly />
+
+          <label>NIM:</label>
+          <input type="text" v-model="nimBaru" required />
+
+          <label>Nama:</label>
+          <input type="text" v-model="namaBaru" required />
+
+          <label>Ekspedisi:</label>
+          <select v-model="ekspedisiBaru" required class="selek">
+            <option value="">-- Pilih Ekspedisi --</option>
+            <option v-for="exp in pengirimanList" :value="exp.kode">
+              {{ exp.nama }}
+            </option>
+          </select>
+
+          <label>Paket:</label>
+          <select v-model="paketBaru" required class="selek">
+            <option value="">-- Pilih Paket --</option>
+            <option v-for="pk in paket" :value="pk.kode">
+              {{ pk.kode }} - {{ pk.nama }}
+            </option>
+          </select>
+
+          <div v-if="paketDipilih">
+            <p><b>Isi Paket:</b></p>
+            <ul>
+              <li v-for="item in paketDipilih.isi">{{ item }}</li>
+            </ul>
+            <p><b>Harga:</b> Rp {{ paketDipilih.harga.toLocaleString() }}</p>
+          </div>
+
+          <label>Tanggal Kirim:</label>
+          <input type="date" v-model="tanggalKirimBaru" class="selek" />
+
+          <label>Total Harga:</label>
+          <input
+            type="text"
+            :value="paketDipilih ? paketDipilih.harga : ''"
+            readonly
+          />
+
+          <button class="btn-cari" type="submit">Simpan DO</button>
+        </form>
+      </div>
+    </div>
+    <script src="js/tracking.js"></script>
+    <script src="js/linkbtn.js"></script>
+  </body>
+</html>

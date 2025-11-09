@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Halaman SITTA</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16"></script>
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <div class="judul">
+      <img
+        src="https://elearning.ut.ac.id/pluginfile.php/1/theme_mb2iq/logo/1761240646/logout.png"
+      />
+      <h1>Selamat Datang di Aplikasi SITTA</h1>
+    </div>
+
+    <div class="konten1" id="link">
+      <div class="card" @click="stok">
+        <img src="https://cdn-icons-png.flaticon.com/128/13809/13809732.png" />
+        <br /><span>Stok Bahan Ajar</span>
+      </div>
+      <div class="card" @click="tracking">
+        <img src="https://cdn-icons-png.flaticon.com/128/2203/2203124.png" />
+        <br /><span>Tracking DO</span>
+      </div>
+    </div>
+    <script src="js/linkbtn.js"></script>
+  </body>
+</html>

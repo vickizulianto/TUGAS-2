@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Stok Bahan Ajar</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16"></script>
+    <link rel="stylesheet" href="css/stok.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <nav id="link" class="navbar">
+      <img
+        class="home"
+        @click="home"
+        src="https://elearning.ut.ac.id/pluginfile.php/1/theme_mb2iq/logo/1761240646/logout.png"
+      />
+    </nav>
+    <div id="app">
+      <!-- Filter -->
+      <div class="FilterTabel">
+        <ul class="filter">
+          <li>
+            <label class="filter-opsi">UT-Daerah</label>
+            <select v-model="upbjjTerpilih" class="filter-select">
+              <option value="">Semua</option>
+              <option v-for="u in upbjjList" :key="u" :value="u">
+                {{ u }}
+              </option>
+            </select>
+          </li>
+
+          <li>
+            <label class="filter-opsi">Urutkan Berdasarkan</label>
+            <select v-model="urutBerdasarkan" class="filter-select">
+              <option value="">Default</option>
+              <option value="judul">Judul</option>
+              <option value="qty">Stok</option>
+              <option value="harga">Harga</option>
+            </select>
+          </li>
+          <li v-show="upbjjTerpilih">
+            <label class="filter-opsi">Kategori MK</label>
+            <select v-model="kategoriTerpilih" class="filter-select">
+              <option value="">Semua</option>
+              <option v-for="k in kategoriList" :key="k" :value="k">
+                {{ k }}
+              </option>
+            </select>
+          </li>
+          <li class="filter-kiri">
+            <button @click="reset" class="reset">Reset</button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Tabel -->
+      <div>
+        <table class="tabel" border="1">
+          <thead class="kolom">
+            <tr>
+              <th>Kode/Judul</th>
+              <th>Kategori</th>
+              <th>UPBJJ</th>
+              <th>Lokasi Rak</th>
+              <th>Stok</th>
+              <th>Safety</th>
+              <th>Status</th>
+              <th>Catatan</th>
+              <th>Ubah Stok</th>
+            </tr>
+          </thead>
+          <tbody class="isi">
+            <tr v-for="s in stokTersaring" :key="s.kode">
+              <td>{{ s.kode }} / {{ s.judul }}</td>
+              <td>{{ s.kategori }}</td>
+              <td>{{ s.upbjj }}</td>
+              <td>{{ s.lokasiRak }}</td>
+              <td>{{ s.qty }}</td>
+              <td>{{ s.safety }}</td>
+              <td :class="statusClass(s)">{{ statusText(s) }}</td>
+              <td v-html="s.catatanHTML"></td>
+              <td>
+                <button @click="bukaModal(s, 'tambah')">+</button>
+                <button @click="bukaModal(s, 'kurang')">–</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Modal -->
+      <div v-if="modalTerbuka" class="modal-overlay">
+        <div class="modal">
+          <h3>{{ modeUbah === 'tambah' ? 'Tambah Stok' : 'Kurangi Stok' }}</h3>
+          <p>
+            <strong>{{ stokDipilih.kode }} - {{ stokDipilih.judul }}</strong>
+          </p>
+          <input
+            type="number"
+            v-model.number="jumlahUbah"
+            placeholder="Jumlah"
+            min="1"
+          />
+          <div class="modal-actions">
+            <button @click="konfirmasiUbah">Simpan</button>
+            <button @click="tutupModal">Batal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/stok.js"></script>
+    <script src="js/linkbtn.js"></script>
+  </body>
+</html>
